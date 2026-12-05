@@ -1,81 +1,30 @@
-# CIMB Digital Bank - Decorator Pattern
+# Brewtiful Coffee Shop — Decorator Pattern
 
-## Problem Statement
+A Java implementation of the **Decorator Design Pattern** for customizing coffee orders at **Brewtiful**. Customers can start with a base coffee and dynamically wrap it with any combination of toppings or flavor shots to compute the combined description and total cost.
 
-CIMB is a digital bank that offers GSave and UpSave savings accounts. As with a typical Savings Account, it contains `accountNumber`, `accountName`, and a `balance` for that account.
+## Project Structure
 
-The typical savings account offers an interest rate of 1%.
-The benefits of the typical savings account is the same with the "Standard Savings Account" as compared to other banks.
+- **`Coffee.java`** — Component interface declaring `getDescription()` and `getCost()`.
+- **`BlackCoffee.java`** — Concrete component representing Black Coffee (`₱ 100.00`).
+- **`Espresso.java`** — Concrete component representing Espresso (`₱ 120.00`).
+- **`CoffeeDecorator.java`** — Abstract decorator implementing `Coffee`, holding a `private Coffee wrappedCoffee` reference (with constructor and `setWrappedCoffee` setter) and delegating calls to the wrapped object.
+- **`Milk.java`** — Concrete decorator adding `", Milk"` (`+ ₱ 25.00`).
+- **`CaramelSyrup.java`** — Concrete decorator adding `", Caramel Syrup"` (`+ ₱ 40.00`).
+- **`Sugar.java`** — Concrete decorator adding `", Sugar"` (`+ ₱ 10.00`).
+- **`WhippedCream.java`** — Concrete decorator adding `", Whipped Cream"` (`+ ₱ 30.00`).
+- **`Main.java`** — Driver program demonstrating base orders and stacked decorators.
 
-The GSave account offers an interest rate of 2.5%.
-Benefits include the "Standard Savings Account" plus access to "GCash transfer".
+## How to Compile and Run
 
-The UpSave account offers the highest interest rate of 4.0%.
-Benefits include the "Standard Savings Account" plus "with Insurance".
+```bash
+javac *.java
+java Main
+```
 
-## UML Class Diagram
+## Sample Output
 
-```mermaid
-classDiagram
-    class BankAccount {
-        <<interface>>
-        +showAccountType() String
-        +getInterestRate() Double
-        +getBalance() Double
-        +showBenefits() String
-        +computeBalanceWithInterest() Double
-        +showInfo() String
-    }
-
-    class BankAccountDecorator {
-        <<interface>>
-        +setBankAccount(BankAccount bankAccount) void
-    }
-
-    class SavingsAccount {
-        -accountNumber: String
-        -accountName: String
-        -balance: Double
-        +showAccountType() String
-        +getInterestRate() Double
-        +getBalance() Double
-        +showBenefits() String
-        +computeBalanceWithInterest() Double
-        +showInfo() String
-    }
-
-    class GSave {
-        -bankAccount: BankAccount
-        +GSave(BankAccount bankAccount)
-        +setBankAccount(BankAccount bankAccount) void
-        +showAccountType() String
-        +getInterestRate() Double
-        +getBalance() Double
-        +showBenefits() String
-        +computeBalanceWithInterest() Double
-        +showInfo() String
-    }
-
-    class UpSave {
-        -bankAccount: BankAccount
-        +UpSave(BankAccount bankAccount)
-        +setBankAccount(BankAccount bankAccount) void
-        +showAccountType() String
-        +getInterestRate() Double
-        +getBalance() Double
-        +showBenefits() String
-        +computeBalanceWithInterest() Double
-        +showInfo() String
-    }
-
-    class Cimb {
-        +main(String[] args) void
-    }
-
-    BankAccount <|.. BankAccountDecorator
-    BankAccount <|.. SavingsAccount
-    BankAccountDecorator <|.. GSave
-    BankAccountDecorator <|.. UpSave
-    BankAccount --* BankAccountDecorator
-    Cimb --> BankAccount
+```text
+Order 1: Black Coffee | Cost: ₱ 100.00
+Order 2: Black Coffee, Milk, Caramel Syrup | Cost: ₱ 165.00
+Order 3: Espresso, Milk, Sugar, Caramel Syrup, Whipped Cream | Cost: ₱ 225.00
 ```
